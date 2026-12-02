@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   windows-exe:
-    name: 打包 Windows exe
+    name: Build Windows exe
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,32 +22,32 @@ jobs:
           python-version: '3.11'
           cache: pip
 
-      - name: 安装依赖
+      - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements-dev.txt
 
-      - name: 校验素材与清单
+      - name: Validate pet assets
         run: python -m unittest discover -s tests -v
 
-      - name: 打包单文件 exe
+      - name: Build single-file exe
         run: python -m PyInstaller DanduPet.spec --noconfirm
 
-      - name: 检查产物
+      - name: Check artifact
         shell: pwsh
         run: |
           $exe = Get-Item dist\DanduPet.exe
-          "大小: {0:N1} MB" -f ($exe.Length / 1MB)
-          if ($exe.Length -lt 10MB) { throw 'exe 太小，素材可能没打进去' }
+          "size: {0:N1} MB" -f ($exe.Length / 1MB)
+          if ($exe.Length -lt 10MB) { throw 'exe is too small - assets are probably missing' }
           $vi = $exe.VersionInfo
-          "版本: $($vi.FileVersion) / $($vi.ProductName)"
-          if (-not $vi.FileVersion) { throw 'exe 缺少 Windows 版本信息' }
+          "version: $($vi.FileVersion) / $($vi.ProductName)"
+          if (-not $vi.FileVersion) { throw 'exe has no Windows version info' }
 
-      - name: 打 zip 并生成校验值
+      - name: Package zip + checksums
         shell: pwsh
         run: |
-          Copy-Item LICENSE, README.md dist\ -Force
-          Compress-Archive -Path dist\DanduPet.exe, dist\LICENSE, dist\README.md `
+          Copy-Item LICENSE, README.md, README.en.md dist\ -Force
+          Compress-Archive -Path dist\DanduPet.exe, dist\LICENSE, dist\README.md, dist\README.en.md `
                            -DestinationPath dist\DanduPet-win64.zip -Force
           $hash = (Get-FileHash dist\DanduPet.exe -Algorithm SHA256).Hash.ToLower()
           "$hash  DanduPet.exe" | Out-File -Encoding ascii dist\SHA256SUMS.txt
@@ -61,7 +61,7 @@ jobs:
             dist/DanduPet-win64.zip
             dist/SHA256SUMS.txt
 
-      - name: 打 tag 时自动发 Release
+      - name: Publish release (tags only)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:

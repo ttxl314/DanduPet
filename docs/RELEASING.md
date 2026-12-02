@@ -73,8 +73,8 @@ gh release edit vX.Y.Z --title "DanduPet vX.Y.Z" --notes-file docs\release-notes
 python -m PyInstaller DanduPet.spec --noconfirm
 
 # 打 zip + 校验值
-copy LICENSE dist\; copy README.md dist\
-Compress-Archive -Path dist\DanduPet.exe,dist\LICENSE,dist\README.md -DestinationPath dist\DanduPet-win64.zip -Force
+copy LICENSE dist\; copy README.md dist\; copy README.en.md dist\
+Compress-Archive -Path dist\DanduPet.exe,dist\LICENSE,dist\README.md,dist\README.en.md -DestinationPath dist\DanduPet-win64.zip -Force
 (Get-FileHash dist\DanduPet.exe -Algorithm SHA256).Hash.ToLower() > dist\SHA256SUMS.txt
 
 gh release create vX.Y.Z dist\DanduPet.exe dist\DanduPet-win64.zip dist\SHA256SUMS.txt \
