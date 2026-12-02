@@ -44,8 +44,8 @@ python -m PyInstaller DanduPet.spec --noconfirm
 
 ```bash
 git add -A
-git commit -m "release: v1.0.0"
-git tag -a v1.0.0 -m "DanduPet v1.0.0"
+git commit -m "release: vX.Y.Z"
+git tag -a vX.Y.Z -m "DanduPet vX.Y.Z"
 git push origin main --tags
 ```
 
@@ -59,8 +59,13 @@ tag 推上去之后，`build.yml` 会：
 ## 4. 补充 Release 说明
 
 CI 用的是 `generate_release_notes` 自动生成的说明，内容偏少。发完版把
-[`docs/release-notes-vX.Y.Z.md`](release-notes-v1.0.0.md) 的内容贴进 Release 描述，
+[`docs/release-notes-vX.Y.Z.md`](release-notes-v1.0.1.md) 的内容贴进 Release 描述，
 再把本机那份 `SHA256SUMS.txt` 里的哈希核对一遍（CI 重新打包的哈希和本地不同，以 Release 附件的为准）。
+现成的写法：
+
+```bash
+gh release edit vX.Y.Z --title "DanduPet vX.Y.Z" --notes-file docs\release-notes-vX.Y.Z.md
+```
 
 ## 5. 不想等 CI？本地手动发版
 
@@ -72,8 +77,8 @@ copy LICENSE dist\; copy README.md dist\
 Compress-Archive -Path dist\DanduPet.exe,dist\LICENSE,dist\README.md -DestinationPath dist\DanduPet-win64.zip -Force
 (Get-FileHash dist\DanduPet.exe -Algorithm SHA256).Hash.ToLower() > dist\SHA256SUMS.txt
 
-gh release create v1.0.0 dist\DanduPet.exe dist\DanduPet-win64.zip dist\SHA256SUMS.txt \
-  --title "DanduPet v1.0.0" --notes-file docs\release-notes-v1.0.0.md
+gh release create vX.Y.Z dist\DanduPet.exe dist\DanduPet-win64.zip dist\SHA256SUMS.txt \
+  --title "DanduPet vX.Y.Z" --notes-file docs\release-notes-vX.Y.Z.md
 ```
 
 ## 注意

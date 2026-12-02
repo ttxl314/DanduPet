@@ -3,6 +3,18 @@
 版本号同时出现在 `pet.pyw` 的 `__version__`、`version_info.txt` 的 `FileVersion` 和 git tag 上，
 发版前用 `tests/test_assets.py` 里的版本一致性用例兜底。
 
+## v1.0.1 — 2026-12-02
+
+面向国际化的整理版，功能与 v1.0.0 完全一致。
+
+- 「关于」对话框改为**中英双语**（中文段在上，英文段在下，中间用分隔线隔开）。
+- README 顶部新增**语言切换**：中文页 → [English](README.en.md)，英文页反向链接回中文。
+- **脚本文件名全部改成英文**（Windows 下双击行为不变）：
+  `启动宠物.vbs` → `start-pet.vbs`、`启动宠物.cmd` → `start-pet.cmd`、
+  `开启自启.cmd` → `enable-autostart.cmd`、`关闭自启.cmd` → `disable-autostart.cmd`、
+  `打包exe.cmd` → `build-exe.cmd`。
+- 版本号同步到 1.0.1：`pet.pyw` 的 `__version__` 与 `version_info.txt` 的 `FileVersion` / `ProductVersion`。
+
 ## v1.0.0 — 2026-08-28
 
 首个开源版本，对应 `dist\DanduPet.exe`（21 MB，Windows x64）。

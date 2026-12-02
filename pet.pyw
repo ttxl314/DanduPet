@@ -12,7 +12,7 @@ import tkinter as tk
 from tkinter import Menu, messagebox
 from PIL import Image, ImageTk, ImageGrab, ImageOps
 
-__version__ = '1.0.0'
+__version__ = '1.0.1'
 APP_NAME = 'DanduPet'
 
 # 兼容 PyInstaller 打包：打包后 __file__ 在临时解压目录，用 sys.executable 定位真正的 exe
@@ -470,13 +470,20 @@ class DanduPet:
 
     def show_about(self):
         pet = self.pet.get('displayName', '?') if self.pet else '?'
-        messagebox.showinfo(
-            'DanduPet',
-            'Dandu 柳丁 桌面宠物  v%s\n\n'
+        text = (
+            'Dandu 柳丁 桌面宠物  v{v}\n'
             '纯 Python + tkinter + Pillow 实现，MIT License 开源。\n'
-            '当前宠物：%s\n\n'
-            '用法：拖动移动 / 单击展开介绍 / 右键菜单' % (__version__, pet),
-            parent=self.root)
+            '当前宠物：{pet}\n'
+            '用法：拖动移动 / 单击展开介绍 / 右键菜单\n'
+            '\n'
+            '----------------------------------------\n'
+            '\n'
+            'Dandu desktop pet  v{v}\n'
+            'Built with plain Python + tkinter + Pillow. Open source under the MIT License.\n'
+            'Current pet: {pet}\n'
+            'Drag to move, click for the info bubble, right-click for the menu.'
+        ).format(v=__version__, pet=pet)
+        messagebox.showinfo('DanduPet v%s' % __version__, text, parent=self.root)
 
     def _toggle_autostart(self):
         ok = set_autostart(self.autostart_var.get())

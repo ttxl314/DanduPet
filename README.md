@@ -1,5 +1,7 @@
 ![Dandu 柳丁](docs/images/banner.png)
 
+**简体中文** ｜ [English](README.en.md)
+
 # Dandu 柳丁 · Windows 桌面宠物
 
 > 一只透明、置顶、可拖动、能开机自启的橙色毛绒柳丁，常驻桌面陪你写代码、做研究、解决难题。
@@ -47,9 +49,11 @@ pythonw pet.pyw                             # pythonw：不带黑窗口
 
 | 文件 | 作用 |
 | --- | --- |
-| `启动宠物.vbs` | 无黑窗启动（推荐，`pythonw` + 隐藏窗口） |
-| `启动宠物.cmd` | 上面那个 vbs 的转调入口，方便看到报错 |
-| `开启自启.cmd` / `关闭自启.cmd` | 命令行开关开机自启 |
+| `start-pet.vbs` | 无黑窗启动（推荐，`pythonw` + 隐藏窗口） |
+| `start-pet.cmd` | 上面那个 vbs 的转调入口，方便看到报错 |
+| `enable-autostart.cmd` / `disable-autostart.cmd` | 命令行开关开机自启 |
+
+> 所有脚本文件名都用英文（Windows 下双击运行行为不变），命令提示符里也好敲。
 
 依赖：Windows 10/11 x64、Python 3.9+（自带 tkinter）、[Pillow](https://pypi.org/project/pillow/)。
 开发/打包用的是 Python 3.11.15 + Pillow 12.2.0。
@@ -75,7 +79,7 @@ python -m pip install -r requirements-dev.txt
 python -m PyInstaller DanduPet.spec --noconfirm
 ```
 
-产物是 `dist\DanduPet.exe`。也可以双击 `打包exe.cmd`（会顺便装依赖）。
+产物是 `dist\DanduPet.exe`。也可以双击 `build-exe.cmd`（会顺便装依赖）。
 
 打包配置在 `DanduPet.spec` 里：单文件、无控制台、内置 `pets/` 素材、图标 `assets/icon.ico`、
 版本信息 `version_info.txt`，并 `excludes` 掉 numpy/scipy 等科学计算库——只是读图，用不上，去掉后 exe 从 32 MB 降到 21 MB。
@@ -131,9 +135,9 @@ DanduPet/
 │   └── RELEASING.md        # 发版流程
 ├── tools/make_assets.py    # 从精灵图生成图标 / 动图 / banner
 ├── tests/                  # pet.json 与素材的一致性检查
-├── 启动宠物.vbs / 启动宠物.cmd
-├── 开启自启.cmd / 关闭自启.cmd
-└── 打包exe.cmd
+├── start-pet.vbs / start-pet.cmd
+├── enable-autostart.cmd / disable-autostart.cmd
+└── build-exe.cmd
 ```
 
 ## 开发
@@ -151,7 +155,7 @@ python tools/make_assets.py
 程序本身还有两个开发期开关：
 
 - `python pet.pyw --version` 打印版本；
-- `python pet.pyw --autostart on|off` 命令行开关自启（`开启自启.cmd` 就是这么调的）；
+- `python pet.pyw --autostart on|off` 命令行开关自启（`enable-autostart.cmd` 就是这么调的）；
 - 环境变量 `PET_CAPTURE=1`：启动后自动截一张窗口图存成 `capture.png` 再退出，用来核对渲染效果。
 
 发版请看 [docs/RELEASING.md](docs/RELEASING.md)。
@@ -176,7 +180,7 @@ SmartScreen 对无签名 exe 的默认拦截：点「更多信息」→「仍要
 默认位置按主屏工作区算（任务栏上方 40 px）。窗口坐标用的是 Tk 的逻辑像素，改了 DPI 缩放后拖动一次就好。
 
 **开机没自启？**
-右键勾掉再勾一次「开机自启」，程序会把 `.lnk` 重写成当前路径；也可以双击 `开启自启.cmd`。
+右键勾掉再勾一次「开机自启」，程序会把 `.lnk` 重写成当前路径；也可以双击 `enable-autostart.cmd`。
 把整个文件夹挪到别的路径后，务必重新开启一次。
 
 **为什么不用注册表自启？**

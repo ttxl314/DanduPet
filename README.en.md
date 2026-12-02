@@ -1,5 +1,7 @@
 ![Dandu](docs/images/banner.png)
 
+[简体中文](README.md) ｜ **English**
+
 # Dandu — a tiny Windows desktop pet
 
 > A translucent, always-on-top, draggable orange fuzzball that lives in the corner of your desktop.
@@ -31,6 +33,9 @@ pythonw pet.pyw
 ```
 
 Requires Windows 10/11 x64, Python 3.9+ (tkinter included), Pillow.
+
+On Windows you can also just double-click `start-pet.vbs` (no console window), or use
+`enable-autostart.cmd` / `disable-autostart.cmd` to toggle autostart from the command line.
 
 ## Build the exe
 
