@@ -1,0 +1,52 @@
+{
+  "id": "dandu",
+  "displayName": "Dandu 柳丁",
+  "description": "一只温暖好奇、专注又有韧性的橙色毛绒柳丁伙伴，陪你研究、创作和解决难题。",
+  "spriteVersionNumber": 2,
+  "spritesheetPath": "spritesheet.webp",
+  "scale": 0.85,
+  "frame": {
+    "width": 192,
+    "height": 208,
+    "cols": 8,
+    "rows": 11
+  },
+  "animations": {
+    "idle": {
+      "row": 0,
+      "startCol": 0,
+      "count": 7,
+      "fps": 8
+    },
+    "walk": {
+      "row": 1,
+      "startCol": 0,
+      "count": 8,
+      "fps": 12
+    },
+    "wave": {
+      "row": 3,
+      "startCol": 0,
+      "count": 4,
+      "fps": 6
+    },
+    "look": {
+      "row": 4,
+      "startCol": 0,
+      "count": 5,
+      "fps": 6
+    },
+    "cry": {
+      "row": 5,
+      "startCol": 0,
+      "count": 8,
+      "fps": 8
+    },
+    "talk": {
+      "row": 6,
+      "startCol": 0,
+      "count": 6,
+      "fps": 7
+    }
+  }
+}

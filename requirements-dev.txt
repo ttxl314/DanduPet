@@ -1,0 +1,4 @@
+-r requirements.txt
+
+# 打包成 exe 用（CI 里也装这一份，保证版本一致）
+pyinstaller==6.22.2

@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+# Windows 脚本保持 CRLF，双击才不会被某些环境当成奇怪的换行
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.vbs text eol=crlf
+
+*.png binary
+*.webp binary
+*.ico binary
+*.gif binary
+*.exe binary
+*.zip binary
